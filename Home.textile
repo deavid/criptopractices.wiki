@@ -1,3 +1,4 @@
 Welcome to the criptopractices wiki!
 
 * [[Sobre Secuencias de números aleatorios]]
+* [[Generando números aleatorios]]
