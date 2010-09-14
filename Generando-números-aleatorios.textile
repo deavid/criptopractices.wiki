@@ -1,0 +1,1 @@
+Como ya describo en el artículo de [[Sobre secuencias de números aleatorios]], los números aleatorios tienen mucha importancia en la criptografía, y es importante poder usar generadores que sean seguros para estos propósitos. Si nuestros números aleatorios se vuelven predecibles, toda la seguridad que teníamos se va al garete.
