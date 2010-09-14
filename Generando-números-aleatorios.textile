@@ -19,4 +19,14 @@ Sobretodo si van a ser usados en temas de criptografía, deberían cumplir con t
 * *Dos semillas no pueden generar los mismos resultados*. Nunca nos podemos permitir un generador que no tome en demasiada consideración la semilla. La semilla es la entrada del aleatorio y si varias van a producir el mismo resultado, entonces la entropía que introducimos al sistema por medio de la semilla es menor cuantas más colisiones de este tipo existan.
 * *No puede ser revertible*. Dado una secuencia de aleatorios (total o parcial) debe ser matemáticamente imposible deshacer las operaciones para alcanzar la semilla, o para deducir los siguientes números (o para deducir la probabilidad con la que saldrán los siguientes números)
 * *La generación no puede estar compensada*. No debe nunca controlar si ha enviado más números de un tipo o de otro para ir compensando. Esto es un gran fallo de seguridad.
+* *Misma semilla, mismo resultado*. Aunque no es necesario en muchos casos que se cumpla, lo cierto es que no es trabajo de un generador el obtener entropía externa. Por lo que debería ser capaz de producir los mismos resultados con el mismo origen esté donde esté. Es trabajo del programador el hacer buen uso del generador.
+
+h2. Semilla del generador
+
+h2. Función caótica
+
+h2. Función de resumen
+
+h2. Acumulador de estados
+
 
