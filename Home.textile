@@ -1,3 +1,3 @@
 Welcome to the criptopractices wiki!
 
-* "Sobre Secuencias de números aleatorios":http://wiki.github.com/deavid/criptopractices/sobre-secuencias-de-nmeros-aleatorios
+* [[Sobre Secuencias de números aleatorios]]
