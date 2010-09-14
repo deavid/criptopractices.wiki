@@ -50,6 +50,8 @@ Asímismo, seguir la misma secuencia durante más tiempo, también puede aumenta
 
 En termodinámica pasa algo similar, si un gas está estable y quieto, todos los átomos están distribuidos equitativamente, y podríamos decir que "visto uno, vistos todos". Porque todos comparten prácticamente los mismos valores, por eso hay poca entropía.
 
+h2. Hashes criptográficos, generadores naturales de entropía
+
 h2. Entropía en la criptografía
 
 En la criptografía, cuyos principales usos es el poder cifrar mensajes y firmarlos (autenticar el emisor), hace un uso intensivo de los números aleatorios y de la entropía.
