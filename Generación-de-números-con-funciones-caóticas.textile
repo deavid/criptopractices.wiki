@@ -1,0 +1,26 @@
+Hace tiempo que le doy vueltas al problema de la generación de números a partir de semillas. En realidad estaríamos hablando de pseudo-aleatorios, pero más bien mi curiosidad es en el asegurar la misma secuencia de números a partir de la misma semilla, en el mismo orden y en cualquier plataforma. Y por otra parte, que genere infinitos números aleatorios, sin caer en burdos bucles.
+
+Se parecería por ejemplo a ejecutar un hash (SHA2/512) sobre una semilla, repetidas veces y usar los datos como valores aleatorios. a más veces la ejecutas, más aleatorios obtienes. Y son aleatorios de buena calidad.
+
+Pero, el caso es que siempre termino reusando estas funciones (que es lo correcto), pero me preguntaba si era posible hacer algo totalmente por mí mismo.
+
+Escribí un algoritmo que lo que hace es crear una simulación de puntos en el espacio que se atraen entre sí. Estos puntos son posicionados a partir de la información que se pasa como semilla. Al generar unas 30 iteraciones, los puntos se mueven con grandes fuerzas inerciales y a partir de este punto podemos extraer de sus coordenadas y sus fuerzas la parte menos significativa del número. De este modo, de las 3 coordenadas x,y,z extraigo 1,5bytes de cada una de éstas. De las 3 fuerzas extraigo 1byte de cada una. El total son 7,5bytes por cuerpo en la simulación. Si tenemos 4 cuerpos son 30bytes por iteración.
+
+Después, usando una serie de filtros XOR y desplazamiento de bits, se logra marear lo suficiente la entrada para que no parezca tener ningún sentido la salida. De hecho, comparado con un aleatorio del sistema (/dev/urandom) parece tener la misma calidad. 
+
+He hecho pruebas, como por ejemplo generar 2^16 números de 16 bits con /dev/urandom y con mi programa, luego he contado las repeticiones que habían. Las estadísticas son casi iguales para ambos. 
+También he intentado generar 8 millones de números de 32 bits, y he calculado los duplicados que se producen, y como resultado: sorpresa, ningún duplicado.
+El algoritmo no usa ningún mecanismo para "recordar" lo que había enviado y no volverlo a enviar. De hecho en pruebas como éstas perfectamente se puede dar una casualidad y aparecer más duplicados de los que debieran. Pero es lo correcto con los números aleatorios.
+Finalmente probé a generar un fichero de 1Mbyte binario, y intentar comprimirlo con bzip2 y 7zip a su máxima potencia. El resultado es que el fichero comprimido siempre es más grande que el original. Esto indica que bzip2 y 7z no encuentran patrones.
+
+De cualquier modo, es imposible asegurar que es "realmente aleatorio" (más quisiera yo). Pero como curiosidad está bien. 
+
+El programa está disponible en github.com:
+http://github.com/deavid/criptopractices
+
+Y se puede descargar (si no tenéis GIT o no queréis instalarlo) usando el botón de "Download Source"
+http://github.com/deavid/criptopractices/zipball/master
+
+Eso sí, hay que tener en cuenta que requiere Python2.6 para ejecutarse. También debería funcionar con Python3.1 o posterior. (El motivo por el que no funciona en 2.5 es porque intenta ser compatible con Python3)
+
+Hay que tener en cuenta que esto es para aprender sobre aleatorios, no es una utlidad que debiera usarse.
