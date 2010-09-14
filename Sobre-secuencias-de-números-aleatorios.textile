@@ -51,6 +51,8 @@ Asímismo, seguir la misma secuencia durante más tiempo, también puede aumenta
 En termodinámica pasa algo similar, si un gas está estable y quieto, todos los átomos están distribuidos equitativamente, y podríamos decir que "visto uno, vistos todos". Porque todos comparten prácticamente los mismos valores, por eso hay poca entropía.
 
 h2. Hashes criptográficos, generadores naturales de entropía
+h3. Usos de los hashes
+h3. Ataques posibles en un hash
 
 h2. Entropía en la criptografía
 
@@ -98,6 +100,7 @@ Y aquí tenemos ya otro aleatorio, el que usará HMAC como password semilla. Es 
 
 Con esto, lo que obtenemos es una secuencia que parece que es totalmente un ruido, y usamos eso como clave. Ahora el cifrador no creará brechas por las que un atacante pueda descifrar parte del contenido o de la clave.
 
-
+h3. Vulnerabilidades en los bloques de cifrado
+Sobre el problema de conocer el resultado que se va a obtener.
 
 
