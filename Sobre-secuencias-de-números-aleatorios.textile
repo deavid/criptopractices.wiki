@@ -1,4 +1,4 @@
-h1. Qué es un número aleatorio. Definiciones.
+h2. Qué es un número aleatorio. Definiciones.
 
 * Un número aleatorio se podría definir como un número en una secuencia cuyo valor es impredecible.
 
