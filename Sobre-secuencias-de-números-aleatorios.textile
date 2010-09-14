@@ -32,6 +32,8 @@ De hecho, cumple una simple regla matemática: es un rango de 0 a 31 en incremen
 
 Se podría guardar tal que:
 <pre>00 01 1F</pre>
+(start, step, end)
+
 Y sería posible generar la cadena anterior usando sólo 3 bytes (24 bits). Entonces podríamos decir que esa cadena sólo tenía 24 bits de entropía. Probablemente.
 
 ¿Y porqué probablemente? Pues depende del contexto, depende de muchas cosas que se pueden tener en cuenta. En ciertos contextos puede llegar a tener más de 24 bits de entropía, si formaba parte de una cadena mucho más larga.
