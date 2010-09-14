@@ -56,6 +56,11 @@ En la criptografía, cuyos principales usos es el poder cifrar mensajes y firmar
 
 Para empezar. Cualquier cosa que querramos que sólo lo pueda descifrar "fulanito de tal" o que sólo pueda ser firmado por "menganito", empieza por aquello de "yo tengo algo que tú no tienes". Porque si todos poseyéramos toda la información, obviamente, todos podríamos descifrar y firmar, etc. Luego todo esto no serviría de nada.
 
-Así que la criptografía está basada fuertemente en la existencia de "secretos". Claves y ciertos elementos que no deben ser publicados.
+Así que la criptografía está basada fuertemente en la existencia de "secretos". Claves y ciertos elementos que no deben ser publicados. 
+Tendríamos los siguientes "secretos" en un cifrado:
+* El fichero original (sin cifrar)
+* La clave de cifrado (secretkey)
+
+Opcionalmente, podría estar también el algoritmo de cifrado como un secreto. Desde luego, el esconder un algoritmo de cifrado puede ser y no ser una buena idea. Por un lado, un buen algoritmo de cifrado que sólo usan y conocen unas pocas personas puede ser una gran protección, ya que no se puede analizar el algoritmo y habría que ir a los datos. Pero no se puede contar con ello, porque tarde o temprano las cosas se saben y entonces, si sólo tenías esa protección, estás vendido.
 
 
