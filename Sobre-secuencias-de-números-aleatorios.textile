@@ -117,7 +117,7 @@ Para que uno se pueda hacer una idea, presento una tabla con diferentes tamaños
 |32 bits|4.294.967.296|CRC, HMAC-CRC, passwd|
 |48 bits|281.474.976 * 10^6|passwd|
 |64 bits|18.446.744 * 10^12|passphrase|
-|96 bits|79.228.162.514.264 * 10^18|passphrase,secretkey|
+|96 bits|79.228.162.514.264 * 10^18|passphrase, secretkey|
 |128 bits|340.282.366.920.938 * 10^24|secretkey|
 |192 bits|6.277.101.735 * 10^48|secretkey|
 |256 bits|11.579.208.923.731 * 10^64|secretkey|
@@ -131,3 +131,5 @@ Usos posibles:
 * *HMAC-CRC:* Comprobaciones de redundancia cíclica usando HMAC. Se usa HMAC a modo de firma digital, de modo que es necesario conocer una "secretkey" para poder generarlos y para poder comprobarlos. De este modo sólo el emisor y el receptor saben el modo de calcularlo. Un humano no puede alterar los datos sin que el receptor se percate. No obstante es posible atacar por fuerza bruta, hasta que por azar uno se valide como correcto. Para esto hay que agregar mecanismos que nos protejan de este ataque, desconectando la conexión, o de algún otro modo.
 * *passphrase:* Contraseñas para cifrado. Con contraseñas que o bien usan una gran cantidad de carácteres (mayúsculas, minúsculas, números, símbolos) o bien son increíblemente largas. Un ejemplo de contraseña con gran variedad de carácteres: "Th!s%!s%*y%S0n&" (unos 75 carácteres posibles y 15 de longitud, hacen 93 bits de entropía)
 * *secretkey:* Claves privadas, claves generadas aleatoriamente guardadas en disco, o sólo para una sesión determinada. Son las claves que generan los propios programas. Por ejemplo HMAC genera claves de estos tamaños a partir de nuestra password. La criptografía de claves pública y privada tan sólo cifran una clave del tamaño deseado y cifran el contenido usando esa clave con un cifrado simétrico.
+
+Como se puede intuir, la principal vulnerabilidad está en las personas, que somos incapaces de recordar contraseñas de una longitud y entropía adecuadas. Por ello, una solución que se suele aplicar, es el generar una clave de 256bits en un fichero y cifrar ese fichero con una passphrase que recordemos. Entonces, para poder acceder a los servicios, nos hará falta tanto el pendrive con el fichero, como la passphrase que lo descifra. De este modo, por un lado usamos una clave realmente potente, y por otro, en caso de pérdida o robo del USB, tendrán que rebentar el cifrado para poder usarlo. En el tiempo que se pueda tardar se pueden tomar medidas, como avisar de la invalidez de la clave, etc. También hay que tener en cuenta que hay técnicas de esteganografía que permitirían camuflar la secretkey dentro de una imagen JPG. Y 256bits no son una diferencia que se pueda notar en una imagen, por lo que no levantaría sospechas.
