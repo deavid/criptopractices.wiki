@@ -106,4 +106,27 @@ h3. Vulnerabilidades en los bloques de cifrado
 
 Sobre el problema de conocer el resultado que se va a obtener.
 
+h2. Tabla de entropía de datos y usos
+
+Para que uno se pueda hacer una idea, presento una tabla con diferentes tamaños de entropía y sus posibles usos.
+
+|_. Entropía|_. Combinaciones posibles|_. Usos Posibles (ver listado abajo)|
+|8 bits|256|CRC|
+|16 bits|65.536|CRC|
+|24 bits|16.777.216|CRC|
+|32 bits|4.294.967.296|CRC, passwd|
+|48 bits|281.474.976 * 10^6|passwd|
+|64 bits|18.446.744 * 10^12|passphrase|
+|96 bits|79.228.162.514.264 * 10^18|passphrase|
+|128 bits|340.282.366.920.938 * 10^24|
+|192 bits|6.277.101.735 * 10^48|
+|256 bits|11.579.208.923.731 * 10^64|
+
+*NOTA:* Sobre las anotaciones de "* 10^X" que hay al lado: Iba a poner siglas del tipo M,G,T,P, pero obviamente hay demasiados ceros para eso. He preferido dejar esta notación. Para el que no entienda la notación, X sería la cantidad de "ceros" que han sido omitidos del resultado. 6 son millones, 12 son billones, 18 trillones, etcétera...
+
+Usos posibles:
+* *CRC:* Comprobaciones de redundancia cíclica. Algoritmos que tratan de saber si los datos llegaron bien o corruptos. No obstante es posible que un humano manipule los datos con facilidad para que parezcan tener el mismo CRC, o generar CRC's nuevos para cualquier otro dato sin problemas. Es muy útil para comprobar errores físicos de pérdida de datos.
+
+* *passwd:* Contraseñas de uso cotidiano. Es factible usar contraseñas de esta calidad para servicios web, cuentas de usuario en el PC de casa, etc. Las passwords de menos de 32 bits se rompen con extrema facilidad. Nunca deben ser de sólo números. Nunca deben ser cortas (mínimo 6 o 7 carácteres). Aún y así, si no tiene cerca de 48 bits vale la pena cambiarlas de vez en cuando.
+
 
