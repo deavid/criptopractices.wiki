@@ -83,7 +83,7 @@ Para evitar esto generalmente se usan lo que se llaman "frases de paso", que vie
 En cambio, una frase de paso podría ser:
 "Fulanito de tal me robó la cartera y le denuncié" (o pon aquí una estrofa de una canción si quieres)
 
-en cuanto nos dimos cuenta hemos usado 48 carácteres entre mayúsculas, minúsculas, espacios y algún acento. Pongamos que sólo fuera un set de 30 carácteres: 235 bits de entropía. Que sí, que se pueden usar ataques de diccionario, pero sigue habiendo una combinatoria increíble.
+En cuanto nos dimos cuenta hemos usado 48 carácteres entre mayúsculas, minúsculas, espacios y algún acento. Pongamos que sólo fuera un set de 30 carácteres: 235 bits de entropía. Que sí, que se pueden usar ataques de diccionario, pero sigue habiendo una combinatoria increíble.
 
 Pero, si tenemos un buen generador de números aleatorios, a partir de una buena semilla, podemos crear una clave directamente de 256 bits, binaria y guardarla en un fichero:
 <pre>1f 50 b5 23 64 59 64 99 cc 01 6b 15 f7 36 40 ee c8 0d ef 77 ad ce 59 22 0e bf e3 f3 84 e0 f8 fa</pre>
