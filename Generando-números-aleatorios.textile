@@ -1,1 +1,17 @@
 Como ya describo en el artículo de [[Sobre secuencias de números aleatorios]], los números aleatorios tienen mucha importancia en la criptografía, y es importante poder usar generadores que sean seguros para estos propósitos. Si nuestros números aleatorios se vuelven predecibles, toda la seguridad que teníamos se va al garete.
+
+Pero, ¿cómo se generan números aleatorios? Esta era una pregunta que yo tenía y me puse a probar hasta conseguir el resultado deseado. Después de muchas pruebas e intentos puedo detallar aquí cómo funciona la base de un generador de aleatorios.
+
+h2. Partes de un generador aleatorio
+
+En todo generador de números aleatorios, tendríamos aproximadamente las siguientes partes:
+
+# *Semilla* (entrada de datos al sistema)
+# *Función caótica* (generador de entropía)
+# *Función de resumen* (elimina las partes predecibles del resultado)
+# *Acumulador de estados* (mezcla los datos para hacer desaparecer los patrones)
+
+h2. Enunciados que debería cumplir un buen generador aleatorio
+
+Sobretodo si van a ser usados en temas de criptografía, deberían cumplir con todo lo siguiente:
+
