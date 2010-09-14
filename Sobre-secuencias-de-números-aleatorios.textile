@@ -50,6 +50,12 @@ Asímismo, seguir la misma secuencia durante más tiempo, también puede aumenta
 
 En termodinámica pasa algo similar, si un gas está estable y quieto, todos los átomos están distribuidos equitativamente, y podríamos decir que "visto uno, vistos todos". Porque todos comparten prácticamente los mismos valores, por eso hay poca entropía.
 
+h2. Entropía en la criptografía
 
+En la criptografía, cuyos principales usos es el poder cifrar mensajes y firmarlos (autenticar el emisor), hace un uso intensivo de los números aleatorios y de la entropía.
+
+Para empezar. Cualquier cosa que querramos que sólo lo pueda descifrar "fulanito de tal" o que sólo pueda ser firmado por "menganito", empieza por aquello de "yo tengo algo que tú no tienes". Porque si todos poseyéramos toda la información, obviamente, todos podríamos descifrar y firmar, etc. Luego todo esto no serviría de nada.
+
+Así que la criptografía está basada fuertemente en la existencia de "secretos". Claves y ciertos elementos que no deben ser publicados.
 
 
