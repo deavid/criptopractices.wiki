@@ -52,7 +52,34 @@ En termodinámica pasa algo similar, si un gas está estable y quieto, todos los
 
 h2. Hashes criptográficos, generadores naturales de entropía
 
+Un hash, también llamados a veces "resúmenes", es una función a la que le pasamos unos datos a la entrada (p.ej. un fichero binario) y nos da una especie de "huella digital" de la entrada. Este resultado se supone que es único y sólo se produce si es el mismo fichero el que se pasa por la función.
+
+No todos los hashes son buenos. De hecho se les suele llamar "hashes criptográficos" para desmarcarlos de los algoritmos de hash que no tienen ninguna seguridad criptográfica (por ejemplo CRC y otros). 
+Un algoritmo de hash siempre devuelve la misma cantidad de bits, sea cual sea la entrada. Si le pasamos 0 bytes, devuelve N bytes, si le pasamos 10 Gbytes, devuelve otra vez N bytes. Lo que cambia es el contenido. La mayoría de algoritmos producen salidas entre 128 y 256 bits.
+
+Un hash es criptográficamente seguro si nignún punto de los siguientes se puede conseguir en una cantidad de iteraciones razonables (pongamos < 2**(N/2) ):
+
+* Dado un hash X, es imposible calcular o deducir el fichero del que viene.
+
+* Dado un hash X que sabemos que viene de un fichero Y, es imposible encontrar un fichero Z que genere el mismo hash X.
+
+* Cualquier modificación mínima en el fichero de entrada, generará un cambio radical en el hash de salida, de un modo que sea totalmente impredecible deducir como cambiará sin computar el hash entero.
+
+A la práctica, un hash criptográfico es un generador de ruido aleatorio que genera siempre el mismo ruido para la misma entrada. Un par de ejemplos:
+<pre><code>a94a8fe5ccb19ba61c4c0873d391e987982fbbd3  - SHA1("test")
+da39a3ee5e6b4b0d3255bfef95601890afd80709  - SHA1("")
+86f7e437faa5a7fce15d1ddcb9eaeaea377667b8  - SHA1("a")</code></pre>
+
+Hay que ir con cuidado al elegir los hashes. Por ejemplo, MD5 se sabe que está roto desde el 2004: "Wikipedia - MD5":http://es.wikipedia.org/wiki/MD5
+SHA1 es la recomendación mínima, pero en un futuro lejano podría ser inseguro: "Wikipedia - SHA1":http://es.wikipedia.org/wiki/Secure_Hash_Algorithm
+
 h3. Usos de los hashes
+
+Esta habilidad para generar ruido se puede usar para ganar entropía en las claves en el paso previo al cifrado. Por ejemplo, si mi contraseña es "superstar", lo más probable es que al cifrar con ella el patrón de la clave sea evidente, y que el cifrador no sea capaz de ganar suficiente entropía, dejando al descubierto parte de la forma del mensaje o de la contraseña. Ahora bien, si aplicamos un simple hash SHA2/256, obtenemos:
+<pre><code>403a6c556b97d5635c84fb3e5d6e0ba12bc1e22712ed198b0714b11c5142c394</code></pre>
+
+Que es una buena clave de 256bits, que no guarda ningún patrón. El cifrado al menos, será robusto. Eso sí, si saben que usamos éste método (que al final todo se sabe), tan sólo tienen que probar todos los hashes que resultan de probar todas las contraseñas posibles. Y si nuestra clave era floja, con el tiempo descubrirán la clave. Pero el primer objetivo lo hemos conseguido, que es que el cifrado sea bueno. 
+
 
 h3. Ataques posibles en un hash
 
