@@ -70,7 +70,8 @@ A la práctica, un hash criptográfico es un generador de ruido aleatorio que ge
 da39a3ee5e6b4b0d3255bfef95601890afd80709  - SHA1("")
 86f7e437faa5a7fce15d1ddcb9eaeaea377667b8  - SHA1("a")</code></pre>
 
-Hay que ir con cuidado al elegir los hashes. Por ejemplo, MD5 se sabe que está roto desde el 2004: "Wikipedia - MD5":http://es.wikipedia.org/wiki/MD5
+Hay que ir con cuidado al elegir los hashes. Por ejemplo:
+MD5 se sabe que está roto desde el 2004: "Wikipedia - MD5":http://es.wikipedia.org/wiki/MD5
 SHA1 es la recomendación mínima, pero en un futuro lejano podría ser inseguro: "Wikipedia - SHA1":http://es.wikipedia.org/wiki/Secure_Hash_Algorithm
 
 h3. Usos de los hashes
