@@ -1,0 +1,15 @@
+h1. Qué es un número aleatorio. Definiciones.
+
+* Un número aleatorio se podría definir como un número en una secuencia cuyo valor es impredecible.
+
+Pero lo de impredecible es muy abstracto y tiene muchas acepciones. De hecho existen diferentes tipos de números aleatorios, optimizados para según su uso.
+Los números aleatorios suelen venir en secuencias, o colecciones de números aleatorios. Un número aleatorio "suelto" es imposible saber si es aleatorio. Cuando hablamos de impredecible, lo básico que debe cumplir es que no debe existir un patrón de generación reconocible dentro de su secuencia de números, que posibilite saber qué numero va a tomar, o qué números NO va a tomar.
+
+Los aleatorios suelen tomar un valor que se le llama "semilla", que es el que se basa generar todos los números. Algunos generadores pueden asegurar que a una misma semilla, mismo resultado, otros pueden depender del hardware, etc. 
+
+Sobre los tipos de aleatorios, podemos encontrar diferentes tipos:
+* *aleatorios con distribución numérica*: Son secuencias de números cuyo objetivo es que las veces que aparece un número dado sea constante a lo largo del tiempo. Se usan para simular probabilidades, en juegos y otras cosas. Son útiles, porque por ejemplo, en un juego como el Tetris, puede evitar que salga la misma pieza 8 veces seguidas, así como asignar un patrón de aparición determinado, haciendo que las piezas más fáciles de colocar aparezcan menos veces.
+* *pseudo-aleatorios*: Son secuencias numéricas que teóricamente no son predecibles, y no deberían seguir un patrón determinado. La mayoría de pseudo-aleatorios siguen algún tipo de patrón que puede ser reconocido, o examinado. Los pseudo-aleatorios suelen ser la semilla para los aleatorios que llevan una distribución. Se usan en programas para cosas poco importantes (la mayoría de casos) sobre todo cuando no tiene nada que ver con criptografía o seguridad.
+* *aleatorios puros*: Son secuencias de números que además de ser totalmente impredecibles, tienen la ventaja de que su semilla suele tener un origen que es totalmente impredecible (valores extraídos del ruido, del ambiente, de la carga eléctrica de un átomo, etc)
+
+Yo me centro en los aleatorios para uso criptográfico. La criptografía necesita mucho de los números aleatorios para muchas cosas, y requiere que sean de la más alta calidad y sobre todo, que no sean predecibles.
