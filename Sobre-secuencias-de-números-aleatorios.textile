@@ -139,7 +139,14 @@ Con esto, lo que obtenemos es una secuencia que parece que es totalmente un ruid
 
 h3. Vulnerabilidades en los bloques de cifrado
 
-Sobre el problema de conocer el resultado que se va a obtener.
+Cuando ciframos el contenido de unos datos, debemos tener presente el siguiente problema: El atacante podría conseguir diferentes muestras de datos "sin importancia" cifrados y sin cifrar. Viendo por tanto cómo se comporta nuestro cifrador a la hora de realizar el cifrado. En la mayoría de cifrados comunes, esto va a provocar que un buen análisis del cifrado revele parte de la clave y el método usado. ¿Cómo evitarlo? Hay muchas técnicas, algunas de ellas involucran de nuevo a los números aleatorios.
+
+Por ejemplo, si nuestro algoritmo aplica una S-Box (caja de sustitución) a los datos de origen, teniendo los datos y el resultado sería posible deducir la configuración de la S-Box. Si esta S-Box se configura siempre igual, o de un modo predecible, sería posible decodificar los siguientes mensajes. Para evitarlo, la mayoría de las veces lo que se intenta son dos cosas: una, marear las cosas haciendo combinaciones de operaciones y dos, hacer que la configuración de las operaciones cambie para cada mensaje. La segunda opción es donde nos centramos: Si cada mensaje es codificado con un método distinto, a pesar de ser la misma clave, sería imposible para un atacante que tiene un mensaje y su resultado, deducir algo que le sea válido para los siguientes mensajes. Esto se consigue haciendo que cada bloque de cifrado se vea afectado por el anterior. De este modo, si la clave configura de diferente forma los primeros bloques, un atacante lo tendrá dificil para leer el mensaje completo, apenas las primeras partes.
+
+Aún así, es débil porque las primeras partes del mensaje apenas están protegidas. Y aún sin poseer muestras de codificación, teniendo muchos mensajes codificados donde el original era similar, o empezaba similar, se puede deducir lo mismo. Básicamente, si sabemos que todos los mensajes van a empezar con la misma cabecera o similar, podemos usar esto para analizar el cifrado.
+
+¿Pero qué ocurre si insertamos 64bits puramente aleatorios e impredecibles al principio del mensaje? Ocurre que ningún mensaje se inicia igual. Además, es una parte que *no está* en el mensaje original (antes de codificar), por lo que es complicado saber qué valor tienen esos 64bits si no se decodifica primero. Entonces, cuando empieza realmente el mensaje real, ya hay la suficiente entropía (dada previamente por esos 64bits aleatorios) para que el resto parezca puramente ruido sin ningún sentido.
+
 
 h2. Tabla de entropía de datos y usos
 
