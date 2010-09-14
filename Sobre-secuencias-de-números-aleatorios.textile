@@ -92,7 +92,10 @@ Para evitar esto lo que se ha de hacer es maximizar la entropía de la entrada. 
 
 Hay que hacer especial mención al algoritmo HMAC, que es un estándar creado específicamente para esto. HMAC lo que hace es aplicar una  serie de veces un hash sobre sí mismo, agregando una frase de paso que asegura que el proceso sea único. Que el proceso sea único nos da una ventaja muy grande: dos mensajes nunca tendrán la misma clave real. Pero para ello habría que publicar al principio del mensaje cifrado la parte aleatoria que usa HMAC como frase de paso. HMAC usa luego el hash que se prefiera, así que se adapta a los nuevos hashes que van saliendo sin problemas.
 
-Y aquí tenemos ya otro aleatorio, el que usará HMAC como password semilla. 
+Y aquí tenemos ya otro aleatorio, el que usará HMAC como password semilla. Es importantísimo que el origen del aleatorio sea totalmente impredecible para evitar que nos llegue dos veces el mismo patrón.
+
+Con esto, lo que obtenemos es una secuencia que parece que es totalmente un ruido, y usamos eso como clave. Ahora el cifrador no creará brechas por las que un atacante pueda descifrar parte del contenido o de la clave.
+
 
 
 
