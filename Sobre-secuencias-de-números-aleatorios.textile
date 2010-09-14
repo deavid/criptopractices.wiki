@@ -13,3 +13,41 @@ Sobre los tipos de aleatorios, podemos encontrar diferentes tipos:
 * *aleatorios puros*: Son secuencias de números que además de ser totalmente impredecibles, tienen la ventaja de que su semilla suele tener un origen que es totalmente impredecible (valores extraídos del ruido, del ambiente, de la carga eléctrica de un átomo, etc)
 
 Yo me centro en los aleatorios para uso criptográfico. La criptografía necesita mucho de los números aleatorios para muchas cosas, y requiere que sean de la más alta calidad y sobre todo, que no sean predecibles.
+
+h2. Entropía
+
+Si nunca has indagado en el mundo de la criptografía, los aleatorios... o la termodinámica, probablemente nunca habrás oído hablar de la "Entropía". 
+
+Pues bien, la Entropía, en la rama de computación, se refiere a la cantidad de estados posibles que puede llegar a coger una variable determinada. En termodinámica se refiere al estado de excitación de las partículas de gas y a la temperatura, aunque en realidad, la Entropía es un concepto abstracto de "cantidad de información" que siempre se refiere a lo mismo.
+
+Una cosa muy curiosa de la entropía, es que siempre comparamos cantidades, hablamos de "x tiene más entropía que y", pero de hecho, es prácticamente imposible determinar cuánta tiene X o cuánta tiene Y. En informática podemos medir la entropía en bits, para medir la información. Pero aunque aportemos un valor, nunca es el único valor. La entropía es un concepto muy escurridizo y puede variar el valor según el supuesto o el punto de vista que se tome.
+
+Una forma práctica de definir la entropía de un valor X: la cantidad de bits mínima necesaria para guardar la información que generaría X.
+
+Por ejemplo, si tuvieramos la siguiente secuencia hexadecimal:
+<pre>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1F</pre>
+
+Efectivamente tiene 16 bytes (128 bits), pero ¿tiene 128 bits de entropía? probablemente no.
+De hecho, cumple una simple regla matemática: es un rango de 0 a 31 en incrementos de 1.
+
+Se podría guardar tal que:
+<pre>00 01 1F</pre>
+Y sería posible generar la cadena anterior usando sólo 3 bytes (24 bits). Entonces podríamos decir que esa cadena sólo tenía 24 bits de entropía. Probablemente.
+
+¿Y porqué probablemente? Pues depende del contexto, depende de muchas cosas que se pueden tener en cuenta. En ciertos contextos puede llegar a tener más de 24 bits de entropía, si formaba parte de una cadena mucho más larga.
+
+Y es que, la entropía no se va sumando como si nada. Dos variables de 8 bits de entropía no generan una variable de 16 bits de entropía. Generalmente siempre genera menos que la suma, pero cuánto menos, es algo imposible de saber. Se podría decir que si las dos variables de 8 bits no tenían ninguna relación entre sí, ni remotamente, entonces tal vez tengas 16 bits de entropía. Del mismo modo, un bit (1 o 0) obligatoriamente tiene que tener 1 bit de entropía, pero al sumar 500 de éstos nadie te asegura que tengas 500bits de entropía.
+
+Lo que sí es cierto, es que al añadir variables entre sí la entropía sólo se incrementa, a lo sumo se quedaría igual (aunque esto no ocurre). 
+Por ejemplo, consideremos estas dos cadenas:
+<pre>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1F</pre>
+<pre>00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 </pre>
+Las dos tienen 16 bytes. Las dos tienen una secuencia realmente simple de reproducirse. Pero si las concatenáramos, como no tienen nada que ver, la entropía se suma. Es decir, si de la primera teníamos 24bits, de la segunda pongamos unos 12bits, como mínimo tendríamos 36bits.
+
+Asímismo, seguir la misma secuencia durante más tiempo, también puede aumentar la entropía. De hecho, el valor 111 tiene menos entropía que 111.111.111.111;
+
+En termodinámica pasa algo similar, si un gas está estable y quieto, todos los átomos están distribuidos equitativamente, y podríamos decir que "visto uno, vistos todos". Porque todos comparten prácticamente los mismos valores, por eso hay poca entropía.
+
+
+
+
