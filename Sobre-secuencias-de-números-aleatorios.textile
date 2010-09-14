@@ -25,9 +25,9 @@ Una cosa muy curiosa de la entropía, es que siempre comparamos cantidades, habl
 Una forma práctica de definir la entropía de un valor X: la cantidad de bits mínima necesaria para guardar la información que generaría X.
 
 Por ejemplo, si tuvieramos la siguiente secuencia hexadecimal:
-<pre>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1F</pre>
+<pre>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</pre>
 
-Efectivamente tiene 16 bytes (128 bits), pero ¿tiene 128 bits de entropía? probablemente no.
+Efectivamente tiene 32 bytes (256 bits), pero ¿tiene 256 bits de entropía? probablemente no.
 De hecho, cumple una simple regla matemática: es un rango de 0 a 31 en incrementos de 1.
 
 Se podría guardar tal que:
@@ -42,9 +42,9 @@ Y es que, la entropía no se va sumando como si nada. Dos variables de 8 bits de
 
 Lo que sí es cierto, es que al añadir variables entre sí la entropía sólo se incrementa, a lo sumo se quedaría igual (aunque esto no ocurre). 
 Por ejemplo, consideremos estas dos cadenas:
-<pre>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1F</pre>
+<pre>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</pre>
 <pre>00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 00 01 01 01 </pre>
-Las dos tienen 16 bytes. Las dos tienen una secuencia realmente simple de reproducirse. Pero si las concatenáramos, como no tienen nada que ver, la entropía se suma. Es decir, si de la primera teníamos 24bits, de la segunda pongamos unos 12bits, como mínimo tendríamos 36bits.
+Tienen 32 bytes. Las dos tienen una secuencia realmente simple de reproducirse. Pero si las concatenáramos, como no tienen nada que ver, la entropía se suma. Es decir, si de la primera teníamos 24bits, de la segunda pongamos unos 12bits, como mínimo tendríamos 36bits.
 
 Asímismo, seguir la misma secuencia durante más tiempo, también puede aumentar la entropía. De hecho, el valor 111 tiene menos entropía que 111.111.111.111;
 
