@@ -61,6 +61,29 @@ Tendríamos los siguientes "secretos" en un cifrado:
 * El fichero original (sin cifrar)
 * La clave de cifrado (secretkey)
 
-Opcionalmente, podría estar también el algoritmo de cifrado como un secreto. Desde luego, el esconder un algoritmo de cifrado puede ser y no ser una buena idea. Por un lado, un buen algoritmo de cifrado que sólo usan y conocen unas pocas personas puede ser una gran protección, ya que no se puede analizar el algoritmo y habría que ir a los datos. Pero no se puede contar con ello, porque tarde o temprano las cosas se saben y entonces, si sólo tenías esa protección, estás vendido.
+Opcionalmente, podría estar también el algoritmo de cifrado como un secreto. Desde luego, el esconder un algoritmo de cifrado puede ser y no ser una buena idea. Por un lado, un buen algoritmo de cifrado que sólo usan y conocen unas pocas personas puede ser una gran protección, ya que no se puede analizar el algoritmo y habría que ir a los datos. Pero no se puede contar con ello, porque tarde o temprano las cosas se saben y entonces, si sólo tenías esa protección, estás vendido. Un algoritmo público conocido por todo el mundo desde hace tiempo que se sabe que es a prueba de bomba, puede ser mejor, siempre y cuando tengas una buena clave y a buen recaudo.
+
+¿Qué tiene que ver ésto con la entropía? Muy sencillo. Un cifrado que no genere la suficiente entropía, revelaría parte del mensaje, o una forma de atacar el cifrado y conseguir el mensaje final. 
+
+h3. Entropía en las claves secretas
+
+Siempre que usamos un cifrado o firmado con clave, todo el sistema de cifrado depende de esta clave. Si en realidad un atacante descubre que sólo tiene que probar 1000 claves posibles, lo hará. La gente se construye programas para hacer las pruebas de fuerza bruta y podría tomar segundos probar más de 1000 claves.
+
+Por ejemplo, tomemos como referencia una clave muy floja: "perro"
+A priori tiene 4 carácteres que serían 4 bytes. 32 bits. Hay unos 4.000.000.000 de combinaciones para probar todos los bytes posibles.
+Pero, si tenemos en cuenta que la mayoría de la gente pone sus passwords con letras básicas y en minúsculas, lo podríamos reducir a 25^4 (390.625) combinaciones, que serían aproximadamente 18.5 bits de entropía. Hemos reducido casi a la mitad la entropía que creíamos que teníamos... y aún se puede más. Generalmente intercalamos vocales con consonantes, esa regla reduce uno o dos bits la entropía. Por otro lado, la contraseña es sensible a un ataque de diccionario... y la verdad hay muy pocas palabras de 4 letras.
+
+Para evitar esto generalmente se usan lo que se llaman "frases de paso", que vienen a ser frases enteras, sencillas, más fáciles de recordar que mantienen muchísima más entropía que una simple contraseña. Por poner un ejemplo, es complicado generar contraseñas usables de más de 40 bits de entropía, y si nos ponemos serios a lo sumo alcanzamos los 80 bits (que es excelente).
+En cambio, una frase de paso podría ser:
+"Fulanito de tal me robó la cartera y le denuncié" (o pon aquí una estrofa de una canción si quieres)
+
+en cuanto nos dimos cuenta hemos usado 48 carácteres entre mayúsculas, minúsculas, espacios y algún acento. Pongamos que sólo fuera un set de 30 carácteres: 235 bits de entropía. Que sí, que se pueden usar ataques de diccionario, pero sigue habiendo una combinatoria increíble.
+
+Pero, si tenemos un buen generador de números aleatorios, a partir de una buena semilla, podemos crear una clave directamente de 256 bits, binaria y guardarla en un fichero:
+<pre>1f 50 b5 23 64 59 64 99 cc 01 6b 15 f7 36 40 ee c8 0d ef 77 ad ce 59 22 0e bf e3 f3 84 e0 f8 fa</pre>
+
+Siempre que siga siendo secreta, este pequeño fichero es probablemente la clave más segura que jamás puedas necesitar. El problema es cómo hemos generado esta clave y de ésto va el artículo. Hablaré de ello más adelante.
+
+
 
 
