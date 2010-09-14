@@ -80,8 +80,15 @@ Esta habilidad para generar ruido se puede usar para ganar entropía en las clav
 
 Que es una buena clave de 256bits, que no guarda ningún patrón. El cifrado al menos, será robusto. Eso sí, si saben que usamos éste método (que al final todo se sabe), tan sólo tienen que probar todos los hashes que resultan de probar todas las contraseñas posibles. Y si nuestra clave era floja, con el tiempo descubrirán la clave. Pero el primer objetivo lo hemos conseguido, que es que el cifrado sea bueno. 
 
+Otro uso que se hace de los hashes es firmar documentos. Si antes de aplicar un hash a un documento, concatenamos al documento una secretkey, será imposible deducir la secretkey a partir del documento y el hash. Es más, sólo el que conozca la secretkey puede crear el hash y comprobarlo. Es un método de autenticación bastante seguro. Es similar a lo que hace HMAC.
+
+Si tenemos una clave muy floja para cifrar, o queremos evitar a toda costa los ataques de fuerza bruta, una opción es aplicar repetidas veces el hash, concatenando una clave determinada. De este modo por cada prueba que un atacante quiera hacer, le obligamos a que compute varios hashes (generalmente 1000). Eso hace que sea 1000 veces más complejo computacionalmente hablando de adivinar el password usado. A la práctica es como si el password tuviera unos 10 bits más de entropía. Este método está descrito en el algoritmo "PBKDF2" especificado en el RFC 2898.
 
 h3. Ataques posibles en un hash
+
+* *Preimage Attack/Rainbow Tables:* Consta de generar previamente una estadística de resultados o una base de datos de resultados para entradas de la función conocidas. Por ejemplo, almacenar todos los inicios de los hashes producidos por SHA1 para una entrada de sólo minúsculas de hasta 6 caracteres. Si guardáramos eso tendríamos unos 308 millones de registros en unos 3Gb (almacenando los primeros 32bits del SHA1). Para evitar esto hay que incluir un "salt", que es una cadena añadida antes del password, que es binaria y de unos pocos carácteres. Esto impide que las rainbow tables funcionen.
+
+* *Collision Attack/Ataque de cumpleaños:* Trata de generar un segundo documento con el hash del primero. Si el comportamiento del hash fuese predecible esto toma realmente poco.
 
 h2. Entropía en la criptografía
 
