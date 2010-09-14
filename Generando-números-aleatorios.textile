@@ -21,12 +21,26 @@ Sobretodo si van a ser usados en temas de criptografía, deberían cumplir con t
 * *La generación no puede estar compensada*. No debe nunca controlar si ha enviado más números de un tipo o de otro para ir compensando. Esto es un gran fallo de seguridad.
 * *Misma semilla, mismo resultado*. Aunque no es necesario en muchos casos que se cumpla, lo cierto es que no es trabajo de un generador el obtener entropía externa. Por lo que debería ser capaz de producir los mismos resultados con el mismo origen esté donde esté. Es trabajo del programador el hacer buen uso del generador.
 
-h2. Semilla del generador
+h2. Semilla, la entrada de datos
 
-h2. Función caótica
+Un generador recibe el estado inicial a partir de una "semilla", que generalmente puede ser un número entero, por ejemplo el timestamp de unix en segundos (aunque sería mejor usar otro entero con la parte decimal, pero de los usos hablamos más adelante). De este entero, el generador lo tratará como binario, tenga el tamaño que tenga (un generador podría exigir un tamaño fijo de entrada, por ejemplo) y hará las modificaciones pertinentes a éste (incluso, generalmente, agrandarlo) para que sea adecuado para pasarlo en el siguiente paso. Hay que tener cuidado, porque aunque podemos destruir el estado original en un modo no reversible, lo que tenemos que procurar es no perder nunca entropía. Si la variable original podía tener 2 ^64^  estados, la entrada de datos a la función caótica tiene que tener los mismos.
+
+Una buena semilla lo es todo, el programador debe tener especial cuidado con el método que usa para obtener una nueva semilla.
+Las semillas deben ser desechadas lo antes posible por el programador y evitar que quede algún registro de ellas en el sistema o en la memoria. Un buen generador debe también limpiar sus estados y no dejar rastro.
+
+h2. Función caótica, generadora de tramas aleatorias
+
+Las funciones caóticas son aquellas funciones matemáticas que con una pequeñísima variación en la entrada se produce un cambio radical e inesperado en la salida. En mi caso tomé el ejemplo de un sistema planetario con gravedad. Es un clásico sistema caótico, las gravedades afectan entre sí y en un orden poco predecible, que hace que algunas órbitas sean del todo impredecibles.
+
+Para mi caso, la entrada es la posición de los objetos y su velocidad. Para ello había que distribuir la semilla por las distintas variables.
+Cabe tener en cuenta que un sistema es caótico en parte, digamos que al final, en general, termina haciendo cosas predecibles. Por eso, hay que tener especial cuidado con los valores que puede tomar la entrada, para que no conviertan un sistema caótico en uno estable.
 
 h2. Función de resumen
 
+Una vez computamos la función caótica, nos da un nuevo resultado, este resultado se tiene que convertir a binario. Al convertirlo, gran parte de lo generado es predecible (porque hay ciertas cifras o partes que apenas se mueven). Se necesita una función de resumen, que puede ser o cortar y tirar a la basura las partes más predecibles, o acumularlas de algún modo (por ejemplo con XOR) para poder dar una salida binaria que sea totalmente impredecible sin perder entropía.
+
 h2. Acumulador de estados
+
+Para evitar que con el tiempo, los ciclos se vuelvan repetitivos, hay que inyectar parte del resultado al incio de la operación (por ejemplo como semilla adicional, o como alteración en cálculos). Para no entrar en un bucle repetitivo con siempre lo mismo, es muy interesante ir acumulando estados de forma que existan muchas combinaciones y cada vez usemos una. En mis pruebas usé acumuladores XOR de 16 bits de distintos tamaños (siguiendo los números primos 2,3,5,7,11,13) de forma que al multiplicar los distintos tamaños para obtener cuantas iteraciones se necesitaban para leer/escribir dos veces la misma combinación de acumuladores haría falta extraer más de 100Mb de datos. De este modo en el peor de los casos los ciclos serían de 100Mb si todo lo otro fallara.
 
 
