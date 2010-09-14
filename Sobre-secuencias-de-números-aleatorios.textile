@@ -82,8 +82,17 @@ en cuanto nos dimos cuenta hemos usado 48 carácteres entre mayúsculas, minúsc
 Pero, si tenemos un buen generador de números aleatorios, a partir de una buena semilla, podemos crear una clave directamente de 256 bits, binaria y guardarla en un fichero:
 <pre>1f 50 b5 23 64 59 64 99 cc 01 6b 15 f7 36 40 ee c8 0d ef 77 ad ce 59 22 0e bf e3 f3 84 e0 f8 fa</pre>
 
-Siempre que siga siendo secreta, este pequeño fichero es probablemente la clave más segura que jamás puedas necesitar. El problema es cómo hemos generado esta clave y de ésto va el artículo. Hablaré de ello más adelante.
+Siempre que siga siendo secreta, este pequeño fichero es probablemente la clave más segura que jamás puedas necesitar. El problema es cómo hemos generado esta clave y de esto va el artículo. Hablaré de ello más adelante.
 
+h3. Mejorando la entropía de la clave secreta
+
+El caso es que la gente no suele usar ficheros sino cadenas. Existe un problema añadido y es que los cifradores usan directamente la cadena para "marear" los datos. Si la clave secreta tiene patrones reconocibles, los datos probablemente serán alterados en patrones reconocibles. Y esto obviamente es una vulnerabilidad muy grave.
+
+Para evitar esto lo que se ha de hacer es maximizar la entropía de la entrada. Básicamente se trata de aplicar algoritmos que generan ruido o basura a partir de unos datos de entrada. Esto lo hacen muy bien los hashes criptográficos y algunos generadores de pseudo-random de calidad.
+
+Hay que hacer especial mención al algoritmo HMAC, que es un estándar creado específicamente para esto. HMAC lo que hace es aplicar una  serie de veces un hash sobre sí mismo, agregando una frase de paso que asegura que el proceso sea único. Que el proceso sea único nos da una ventaja muy grande: dos mensajes nunca tendrán la misma clave real. Pero para ello habría que publicar al principio del mensaje cifrado la parte aleatoria que usa HMAC como frase de paso. HMAC usa luego el hash que se prefiera, así que se adapta a los nuevos hashes que van saliendo sin problemas.
+
+Y aquí tenemos ya otro aleatorio, el que usará HMAC como password semilla. 
 
 
 
